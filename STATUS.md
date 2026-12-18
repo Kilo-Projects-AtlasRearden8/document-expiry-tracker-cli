@@ -14,7 +14,7 @@ A complete **Document Expiry Tracker CLI** — a local-first Python command-line
 | `LICENSE` | MIT License with copyright: Copyright (c) 2026 Asdale Dynamics, LLC |
 | `README.md` | Full documentation with Usage section, copy-paste examples |
 | `idea.md` | Quality gate evaluation (VERDICT: BUILD) |
-| `.gitignore` | Excludes `__pycache__/`, `*.pyc`, `documents.json` |
+| `.gitignore` | Excludes `__pycache__/`, `*.pyc`, `documents.json`, `.pytest_cache/` |
 
 ### Features Implemented
 
@@ -25,7 +25,7 @@ A complete **Document Expiry Tracker CLI** — a local-first Python command-line
 - **Quick check command** — exit code 1 if any expired (cron-friendly)
 - **Filtering**: by type, expired only, expiring within N days
 - **Notes field** — optional free-text per document
-- **Zero dependencies** — Python 3.8+ stdlib only
+- **Zero dependencies** — Python 3.8+ stdlib only (uses `from __future__ import annotations` for compatibility)
 
 ## How to Run
 
@@ -83,7 +83,7 @@ test_doc_tracker.py::test_cli_check PASSED
 test_doc_tracker.py::test_cli_remove PASSED
 test_doc_tracker.py::test_cli_json_output PASSED
 
-============================== 19 passed in 1.07s ==============================
+============================== 19 passed in 1.20s ==============================
 ```
 
 All 19 tests pass (14 unit + 5 CLI integration).
@@ -114,9 +114,18 @@ Total tracked: 1
 ### Git
 ```
 $ git log --oneline
+56631b9 Fix Python 3.8 compatibility and improve README
 e6df066 Add .gitignore, remove __pycache__ from tracking
 c8b7e98 Initial commit: Document Expiry Tracker CLI
 ```
+
+## Changes in This Review Cycle
+
+1. **Python 3.8 compatibility**: Added `from __future__ import annotations` to `doc_tracker.py` and `storage.py` so `list[Document]` type hints work on Python 3.8
+2. **Import cleanup**: Moved `import json` from inside `format_reminders_json()` to module level in `doc_tracker.py`
+3. **.gitignore**: Added `.pytest_cache/` to excluded paths
+4. **README rewrite**: Warmer, beginner-friendly tone matching Asdale Dynamics' style (plain English, step by step, never condescending). Added option reference table, cron example, and consistent `python3` usage
+5. **All 19 tests pass** after changes
 
 ## Known Gaps / Future Enhancements
 
