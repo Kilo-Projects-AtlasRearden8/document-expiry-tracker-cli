@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""
-JSON storage for Document Expiry Tracker.
+"""JSON storage for Document Expiry Tracker.
+
 Local-first, no dependencies beyond Python stdlib.
 """
+
+from __future__ import annotations
 
 import json
 from dataclasses import dataclass, asdict

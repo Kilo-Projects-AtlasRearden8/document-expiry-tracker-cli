@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""
-Document Expiry Tracker CLI
+"""Document Expiry Tracker CLI
+
 Track passport, license, insurance, and registration expiry dates with reminders.
 Local-first JSON storage. No cloud, no accounts, no dependencies beyond Python stdlib.
 """
 
+from __future__ import annotations
+
 import argparse
+import json
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -137,7 +140,6 @@ def format_reminders_text(documents: list[Document], today: date, days_ahead: in
 
 def format_reminders_json(documents: list[Document], today: date, days_ahead: int) -> str:
     """Format reminders as JSON."""
-    import json
     data = {
         "generated": today.isoformat(),
         "lookahead_days": days_ahead,
