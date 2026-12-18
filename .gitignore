@@ -1,4 +1,9 @@
-__pycache__/
 *.pyc
-documents.json
+.env
+.env.*
 .pytest_cache/
+.venv/
+__pycache__/
+dist/*.tmp
+documents.json
+node_modules/
